@@ -1,0 +1,20 @@
+# Run test.py on the XIAO ESP32-C5
+
+Connect the board to `linux1` over USB. Open a terminal and run:
+
+```bash
+cd /home/pbeerkens/src/esp32-basic
+source ~/.venvs/xiao-c5/bin/activate
+mpremote connect /dev/ttyACM0 run test.py
+```
+
+`mpremote` reads `test.py` from this directory, runs it in RAM on the board, and prints the result in your Linux terminal. After editing the script, rerun the last command.
+
+Example output from the board:
+
+```text
+['boot.py']
+8320464
+```
+
+The first line lists files in the board’s current directory. The second gives the free MicroPython heap in bytes and can vary between runs.
